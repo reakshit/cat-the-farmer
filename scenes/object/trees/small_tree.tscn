@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://febk4oshsx8w"]
+
+[ext_resource type="Shader" uid="uid://15bvcorne5kw" path="res://scenes/object/shake.gdshader" id="1_kklvk"]
+[ext_resource type="Texture2D" uid="uid://b64r2f1sqbnab" path="res://Assets/game/Objects/Basic Grass Biom things 1.png" id="1_ku5ue"]
+[ext_resource type="PackedScene" uid="uid://piej62rdlr51" path="res://scenes/components/hurt_component.tscn" id="2_h4jc8"]
+[ext_resource type="Script" uid="uid://b8ufktcxhavb4" path="res://scenes/object/trees/small_tree.gd" id="2_y65iw"]
+[ext_resource type="PackedScene" uid="uid://bftvvprp45q6v" path="res://scenes/components/damage_component.tscn" id="3_8v68l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq1qc"]
+resource_local_to_scene = true
+shader = ExtResource("1_kklvk")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4jc8"]
+atlas = ExtResource("1_ku5ue")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8v68l"]
+radius = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8v68l"]
+size = Vector2(8, 21.75)
+
+[node name="smallTree" type="Sprite2D" unique_id=627079293]
+material = SubResource("ShaderMaterial_sq1qc")
+position = Vector2(0, -11)
+texture = SubResource("AtlasTexture_h4jc8")
+script = ExtResource("2_y65iw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=197096808]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=258082241]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_8v68l")
+
+[node name="HurtComponent" parent="." unique_id=104303545 instance=ExtResource("2_h4jc8")]
+tool = 1
+
+[node name="HurtComponentCollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=1457031940]
+shape = SubResource("RectangleShape2D_8v68l")
+debug_color = Color(4.813075e-06, 0.64190924, 0.33173168, 0.41960785)
+
+[node name="DamageComponent" parent="." unique_id=1332493491 instance=ExtResource("3_8v68l")]
+max_damage = 3

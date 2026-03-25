@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3ulpsuy572ef"]
+
+[ext_resource type="Texture2D" uid="uid://ov0g4q3sg0vb" path="res://Assets/game/Objects/Basic_Grass_Biom_things.png" id="1_vw8xi"]
+[ext_resource type="PackedScene" uid="uid://c2vxxqghq6wn3" path="res://scenes/components/collectable_component.tscn" id="2_ywscb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2hw7"]
+atlas = ExtResource("1_vw8xi")
+region = Rect2(114, 18, 10, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qbvxv"]
+radius = 4.1231055
+
+[node name="stone" type="Sprite2D" unique_id=1917513483]
+texture = SubResource("AtlasTexture_o2hw7")
+
+[node name="CollectableComponent" parent="." unique_id=1108789069 instance=ExtResource("2_ywscb")]
+collectable_Name = "stone"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=1517271293]
+shape = SubResource("CircleShape2D_qbvxv")
